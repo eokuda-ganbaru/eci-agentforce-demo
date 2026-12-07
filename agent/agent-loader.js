@@ -52,6 +52,32 @@
   };
   window.ECIAgent = ECIAgent;
 
+  /**
+   * サイトのボタンの用件を、お客さまの最初の発言（Agent に送る文）に直す。
+   * Agentforce はボタンの種類やプランを受け取れないので、用件は「お客さまの発言」として送る。
+   * null を返すボタン（くもボタン・ヘッダーの「AIに相談」など）は、チャットを開くだけ。
+   */
+  ECIAgent.intentText = function (entryPoint, payload) {
+    var K = window.ECI_KNOWLEDGE || {};
+    function nameOf(list, id) {
+      var hit = (list || []).filter(function (x) { return x.id === id; })[0];
+      return hit ? hit.name : "";
+    }
+    var ep = String(entryPoint || "");
+    if (/estimate/.test(ep)) {
+      var plan = nameOf(K.plans, payload);
+      return plan ? plan + "プランで概算見積りをしたいです" : "概算見積りをしたいです";
+    }
+    if (/^breakdown/.test(ep)) return "故障を受け付けてほしいです";
+    if (/^inspection/.test(ep)) return "次の点検はいつですか？";
+    if (/^plan/.test(ep)) return "プランの違いを教えてください";
+    if (/^product:/.test(ep)) {
+      var product = nameOf(K.products, ep.slice(8));
+      return product ? product + "について教えてください" : "この製品について教えてください";
+    }
+    return null;
+  };
+
   // ---- data-agent-open ボタンを結線 ----
   document.addEventListener("click", function (ev) {
     var btn = ev.target.closest("[data-agent-open]");
@@ -89,6 +115,9 @@
       "onEmbeddedMessagingConversationOpened",
       "onEmbeddedMessagingConversationClosed",
       "onEmbeddedMessagingSessionStatusUpdate",
+      "onEmbeddedMessagingFirstBotMessageSent",
+      "onEmbeddedMessagingConversationParticipantChanged",
+      "onEmbeddedMessagingEndSession",
     ].forEach(function (name) {
       window.addEventListener(name, function (e) { ECIAgent.log("agentforce." + name, e && e.detail ? e.detail : null); });
     });
@@ -114,22 +143,83 @@
       }
     });
 
+    var pendingText = null;   // チャットが開いたらお客さまの発言として送る文（ボタンの用件）
+
+    // 新しい会話では、Agent のあいさつより先に送ると、その発言は無視される（あいさつだけが返る。2026-12-07 に確認）。
+    // そこで、あいさつ（FirstBotMessageSent）が出るのを待ってから送る。
+    // あいさつ済みの会話（ページを移っても続いている会話）は、すぐ送る。
+    var GREETED_KEY = "eci_af_greeted";
+    var waitingText = null, waitTimer = null;
+    function greeted() { try { return localStorage.getItem(GREETED_KEY) === "1"; } catch (e) { return false; } }
+    function setGreeted(on) { try { if (on) localStorage.setItem(GREETED_KEY, "1"); else localStorage.removeItem(GREETED_KEY); } catch (e) {} }
+    function flushWaiting(reason) {
+      clearTimeout(waitTimer);
+      if (!waitingText) return;
+      var text = waitingText;
+      waitingText = null;
+      ECIAgent.log("agentforce.sendText.start", { reason: reason });
+      sendText(text, 0);
+    }
+    window.addEventListener("onEmbeddedMessagingFirstBotMessageSent", function () { setGreeted(true); flushWaiting("greeted"); });
+    window.addEventListener("onEmbeddedMessagingConversationStarted", function () { setGreeted(false); }); // 新しい会話＝まだあいさつ前
+    window.addEventListener("onEmbeddedMessagingConversationClosed", function () { setGreeted(false); });
+    window.addEventListener("onEmbeddedMessagingEndSession", function () { setGreeted(false); });
+    function sendAfterGreeting(text) {
+      if (greeted()) { waitingText = text; flushWaiting("already_greeted"); return; }
+      waitingText = text;
+      clearTimeout(waitTimer);
+      // あいさつの合図が来ない場合（あいさつの無い設定など）も、15秒で送る
+      waitTimer = setTimeout(function () { flushWaiting("timeout"); }, 15000);
+    }
+
     function launch() {
       clearTimeout(slowTimer);
       setLoading(false);
       if (slowNotice) { slowNotice.classList.add("is-hide"); slowNotice = null; }
       var api = window.embeddedservice_bootstrap && window.embeddedservice_bootstrap.utilAPI;
       if (!api || typeof api.launchChat !== "function") { ECIAgent.log("agentforce.launchChat.unavailable"); return; }
+      var text = pendingText;
+      pendingText = null;
       api.launchChat().then(
-        function () { ECIAgent.log("agentforce.launchChat.ok"); },
+        function () {
+          ECIAgent.log("agentforce.launchChat.ok");
+          if (text) sendAfterGreeting(text);
+        },
         function (err) { ECIAgent.log("agentforce.launchChat.error", String(err)); }
       );
     }
 
-    ECIAgent.handlers.open = function () {
+    /**
+     * 用件の文をお客さまの発言として送る（Enhanced Chat v2 の utilAPI.sendTextMessage）。
+     * 新しい会話は launchChat の直後だとまだ始まっておらず送れないことがあるので、少し待って送り直す。
+     */
+    function sendText(text, tries) {
+      var api = window.embeddedservice_bootstrap && window.embeddedservice_bootstrap.utilAPI;
+      if (!api || typeof api.sendTextMessage !== "function") {
+        ECIAgent.log("agentforce.sendText.unavailable", { text: text });
+        copyForPaste(text);
+        return;
+      }
+      api.sendTextMessage(text).then(
+        function () { ECIAgent.log("agentforce.sendText.ok", { text: text, tries: tries + 1 }); },
+        function (err) {
+          if (tries < 7) { setTimeout(function () { sendText(text, tries + 1); }, 1500); return; }
+          ECIAgent.log("agentforce.sendText.error", { text: text, error: String(err) });
+          copyForPaste(text);
+        }
+      );
+    }
+
+    // 送れなかったときの逃げ道：文をコピーして、貼り付けてもらう
+    function copyForPaste(text) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { showNotice("「" + text + "」をコピーしました。チャットに貼り付けて送ってください。"); }, function () {});
+    }
+
+    ECIAgent.handlers.open = function (entryPoint, payload, text) {
       pushHiddenFields(); // Entry_Point を最新化してから開く
       if (emReady) pushPageContext();
       if (!af.launchFromSiteButtons) { ECIAgent.log("agentforce.launchChat.disabled"); return; }
+      pendingText = text || ECIAgent.intentText(entryPoint, payload);
       if (buttonReady) { launch(); return; }
       // まだ読み込み中：押されたことを覚えておき、準備ができしだい開く
       pendingOpen = true;
@@ -158,6 +248,13 @@
       window.addEventListener("onEmbeddedMessagingWindowMinimized", function () { fab.classList.remove("is-hidden"); });
       window.addEventListener("onEmbeddedMessagingConversationClosed", function () { fab.classList.remove("is-hidden"); });
     }
+
+    // 質問の例のボタン（site.js の data-agent-say）：チャットを開いて、その質問をそのまま送る
+    ECIAgent.ask = function (text, entryPoint) {
+      ECIAgent.lastEntryPoint = entryPoint || "suggested_question";
+      ECIAgent.log("site.open_agent", { entryPoint: ECIAgent.lastEntryPoint, text: text });
+      ECIAgent.handlers.open(ECIAgent.lastEntryPoint, null, text);
+    };
 
     window.initEmbeddedMessaging = function () {
       try {

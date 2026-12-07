@@ -45,7 +45,7 @@ eci-site/
 設計で決めたこと
 - **正解データを1か所に置く**：サイトの表示もモックAgentも `knowledge.js` から作ります。Agentforce のナレッジにも同じ内容を入れておけば、回答が正しいかを機械的に採点できます。
 - **サイトとAgentを分ける**：ボタンには `data-agent-open="入口の名前"` を付けるだけです。Agent 製品を入れ替えても、サイト側のHTMLは変えずに済みます。
-- **入口ごとの効果を測る**：どのボタン（ヒーロー／プランカード／FAQで見つからなかったとき…）から会話が始まったかを `Entry_Point` として Agent に渡し、ログにも残します。
+- **入口ごとの効果を測る**：どのボタン（ヒーロー／プランカード／FAQで見つからなかったとき…）から会話が始まったかをログに残します。Agentforce には、ボタンの用件を「お客さまの最初の発言」として送ります（8章）。`Entry_Point` の事前チャット項目は、チャネル側に定義が無いため今は送っていません。
 
 ---
 
@@ -130,3 +130,24 @@ eci-site/
   - `PageProductCode`：商品ページの `data-product-code`。商品ページ以外では空
 - 送るのをやめるときは、`agent-config.js` の `sendPageContext` を `false` にします。研究パネルには `agentforce.page_context_set` と出ます。
 - Agent 側（v8）は「この商品」「これ」を、会話の履歴ではなく今いるページの商品で決めます。商品が決まらないときは、3つの製品を挙げて選んでもらいます。
+
+---
+
+## 8. ボタンの用件を Agent に届ける（2026-12-07 追加・Enhanced Chat v2）
+
+- 以前は、Agentforce につなぐとボタンは**チャットを開くだけ**で、「このプランで概算見積り」を押しても Agent はあいさつから始めていました（どのボタン・どのプランかが届かない）。
+- 今は `agent-loader.js` が、チャットを開いたあと `utilAPI.sendTextMessage` で用件をお客さまの発言として送ります。文は `ECIAgent.intentText()` が作ります。
+
+  | ボタン（`data-agent-open`） | 送る文 |
+  |---|---|
+  | `estimate` ＋ `data-agent-payload="standard"` など | 「スタンダードプランで概算見積りをしたいです」 |
+  | `estimate` / `hero_estimate` / `cta_estimate` / `estimate_contact` | 「概算見積りをしたいです」 |
+  | `breakdown` / `breakdown_form` | 「故障を受け付けてほしいです」 |
+  | `inspection` | 「次の点検はいつですか？」 |
+  | `plan_compare` | 「プランの違いを教えてください」 |
+  | `product:aircore` など | 「ECI AirCoreについて教えてください」 |
+  | くもボタン・`header`・`faq_no_hit` | 送らない（開くだけ） |
+
+- 製品ページの「質問の例」（`data-agent-say`）は、その質問文をそのまま送ります（`ECIAgent.ask`）。モックでも同じ動きです。
+- **あいさつを待ってから送る**：新しい会話で Agent のあいさつより先に送ると、その発言は無視され、あいさつだけが返ります。`onEmbeddedMessagingFirstBotMessageSent` を待ってから送り、続いている会話ではすぐ送ります。合図が来ないときは15秒で送ります。
+- 送れなかったときは、文をコピーして「貼り付けて送ってください」と知らせます。研究パネルには `agentforce.sendText.ok`（何回目で送れたか）が出ます。

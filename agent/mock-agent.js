@@ -79,6 +79,15 @@
     setTimeout(function () { input.focus(); }, 50);
   };
 
+  // 質問の例のボタン（site.js の data-agent-say）：開いて、その質問をお客さまの発言として送る
+  A.ask = function (text, entryPoint) {
+    A.lastEntryPoint = entryPoint || "suggested_question";
+    A.log("site.open_agent", { entryPoint: A.lastEntryPoint, text: text });
+    win.hidden = false; root.classList.add("is-open");
+    if (!started) { started = true; botSays(C.greeting || "こんにちは！", MAIN_CHIPS); }
+    userSays(text);
+  };
+
   var MAIN_CHIPS = ["プランを比較したい", "概算見積りをしたい", "故障を受け付けたい", "点検日を確認したい", "担当者と話したい"];
 
   function add(role, html) {
