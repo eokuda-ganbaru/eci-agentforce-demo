@@ -152,6 +152,8 @@
     }
     if (af.customLauncher !== false) {
       fab = buildFab();
+      // Salesforce の「最小化したチャット」の帯は、くもボタンの裏に重なって見えるので隠す（agent.css）
+      document.documentElement.classList.add("eci-has-fab");
       window.addEventListener("onEmbeddedMessagingWindowMaximized", function () { fab.classList.add("is-hidden"); });
       window.addEventListener("onEmbeddedMessagingWindowMinimized", function () { fab.classList.remove("is-hidden"); });
       window.addEventListener("onEmbeddedMessagingConversationClosed", function () { fab.classList.remove("is-hidden"); });

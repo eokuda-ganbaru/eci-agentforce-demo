@@ -88,6 +88,10 @@
 @keyframes eci-fab-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 @keyframes eci-fab-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @media (max-width: 600px) { .eci-fab__bubble { display: none; } .eci-fab { right: 14px; bottom: 14px; } }
+
+/* Salesforce の「最小化したチャット」の帯（右下・247×56）は、くもボタンと同じ場所に出て裏から透けて見える。
+   くもボタンを使っているときは、開いているとき（.maximized）以外は隠す。くもを押せば launchChat で同じ会話が開く。 */
+.eci-has-fab #embeddedMessagingFrame:not(.maximized) { visibility: hidden !important; pointer-events: none !important; }
 @media (prefers-reduced-motion: reduce) { .eci-fab__body, .eci-fab .eye { animation: none; } }
 
 /* チャットの読み込み中に押されたとき（準備ができしだい自動で開く） */
