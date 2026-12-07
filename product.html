@@ -7,7 +7,9 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
+  <!-- 日本語は端末に入っている書体（Mac はヒラギノ、Windows は游ゴシック）を使う。Web フォントの Noto Sans JP は約40ファイル・840KBあり、表示を遅らせていた。
+       英数字の Inter は表示を待たせないよう後から読み込む（media="print" → 読み込み後に all）。 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="agent/agent.css">
   <style>
