@@ -35,6 +35,11 @@ window.ECI_AGENT_CONFIG = {
       // Entry_Point: () => (window.ECIAgent && window.ECIAgent.lastEntryPoint) || "launcher",
     },
 
+    // ページを開くたびに「今いるページ」を Agent に送るか（Enhanced Chat v2 の setSessionContext）。
+    // 送るもの：currentPage（URL。? 以降は含めない）と PageProductCode（商品ページの data-product-code）。
+    // Hidden Pre-Chat は会話の開始時に1回しか届かないので、会話の途中でページを移ったときはこちらで伝える。
+    sendPageContext: true,
+
     // 起動ボタン（「AIに相談」）から開くか。false ならSalesforce標準のボタンのみ
     launchFromSiteButtons: true,
 

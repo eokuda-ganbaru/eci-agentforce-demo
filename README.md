@@ -119,3 +119,14 @@ eci-site/
   - `products/test-long.html`・`test-injection.html` は試験用で、スクリプトの対象外です（手で管理）。
 - **左下の「AIが読む範囲を見る」**（`assets/js/demo-guide.js`）：Agent が読む範囲（`<main>`）と読まない部分（ナビ・フッター・JavaScript で描いた部分）を色分けし、Salesforce に渡す情報（今のページの URL・商品コード）と、Apex と同じ手順で取り出した本文をその場で表示します。`?guide=1` で最初から開きます。
   - 商談のデモでは、`products/aircore.html`（読める）と `product.html?id=aircore`（JavaScript で描いているのでほとんど読めない）を見比べると、仕組みと限界が一度に伝わります。
+
+---
+
+## 7. ページを移っても今のページで答える（2026-12-07 追加・Enhanced Chat v2）
+
+- チャットは **Enhanced Chat v2** です。v2 に切り替えるときは、設定画面の「V2 に切り替える」ボタンを使います。メタデータの `clientVersion` を書き換えるだけでは、チャット用サイトの中身が v1 のまま残り、チャットが開きません。
+- Hidden Pre-Chat（`Product_Code`）は会話を始めたときに1回しか届きません。そこで `agent-loader.js` が、ページを開くたびに `setSessionContext` で次の2つを送ります。値はお客さまの次の発言と一緒に Agent に届きます。
+  - `currentPage`：今のページの URL（`?` 以降は含めない）
+  - `PageProductCode`：商品ページの `data-product-code`。商品ページ以外では空
+- 送るのをやめるときは、`agent-config.js` の `sendPageContext` を `false` にします。研究パネルには `agentforce.page_context_set` と出ます。
+- Agent 側（v8）は「この商品」「これ」を、会話の履歴ではなく今いるページの商品で決めます。商品が決まらないときは、3つの製品を挙げて選んでもらいます。

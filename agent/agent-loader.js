@@ -95,10 +95,12 @@
 
     window.addEventListener("onEmbeddedMessagingReady", function () {
       pushHiddenFields();
+      pushPageContext(); // 会話の途中でページを移っても、今いるページを Agent に伝える（v2）
     });
 
     ECIAgent.handlers.open = function () {
       pushHiddenFields(); // Entry_Point を最新化してから開く
+      pushPageContext();
       var api = window.embeddedservice_bootstrap && window.embeddedservice_bootstrap.utilAPI;
       if (af.launchFromSiteButtons && api && typeof api.launchChat === "function") {
         api.launchChat().then(
@@ -166,6 +168,34 @@
       ECIAgent.log("agentforce.hidden_prechat_set", ctx);
     } catch (err) {
       ECIAgent.log("agentforce.hidden_prechat_error", String(err));
+    }
+  }
+
+  /**
+   * 今いるページを Agent に伝える（Enhanced Chat v2 の Context Events）。
+   * Hidden Pre-Chat は会話の開始時に1回しか届かないため、ページを開くたびにこちらで送り直す。
+   * 値はお客さまの次の発言と一緒に届く（最初の挨拶には使われない）。
+   * Agent 側の変数：currentPage（予約名 _AgentContext.currentPage）、PageProductCode。
+   */
+  function pushPageContext() {
+    var af = cfg.agentforce || {};
+    if (af.sendPageContext === false) return;
+    var b = window.embeddedservice_bootstrap;
+    var api = b && b.utilAPI;
+    if (!api || typeof api.setSessionContext !== "function") return; // v1 にはない
+    var el = document.querySelector("[data-product-code]");
+    var page = location.origin + location.pathname; // ? 以降は送らない
+    var code = el ? el.dataset.productCode : "";
+    try {
+      api.setSessionContext([
+        { name: "_AgentContext", value: { valueType: "StructuredValue", value: { currentPage: page } } },
+        { name: "PageProductCode", value: { valueType: "TextValue", textValue: code } },
+      ]).then(
+        function () { ECIAgent.log("agentforce.page_context_set", { currentPage: page, PageProductCode: code }); },
+        function (err) { ECIAgent.log("agentforce.page_context_error", String(err)); }
+      );
+    } catch (err) {
+      ECIAgent.log("agentforce.page_context_error", String(err));
     }
   }
 
