@@ -161,6 +161,10 @@
       '<div class="side-box is-alert"><h3>故障・トラブル（24時間）</h3><div class="tel num">0120-000-999</div><p style="font-size:12px;margin:0">※架空の番号です</p></div>';
   });
 
+  // 共通部品と本文を描き終えたので、ページを見せる（site.css の body:not(.is-rendered) を参照）。
+  // 描く前に見せると、ヘッダーや一覧があとから差し込まれて本文が下にずれる（ガタつく）。
+  document.body.classList.add("is-rendered");
+
   // ---------- Reveal on scroll ----------
   var reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduce) {

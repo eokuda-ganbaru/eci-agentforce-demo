@@ -515,3 +515,10 @@ p { margin: 0 0 1em; }
   .pd-visual .badge--a { left: 8px; } .pd-visual .badge--b { right: 8px; }
   .wrap { width: min(var(--wrap), 100% - 32px); }
 }
+
+/* ===== 描き終えてから見せる =====
+   ヘッダー・フッター・一覧は assets/js/site.js が描く。描く前の途中の状態を見せると、
+   あとから差し込まれた分だけ本文が下にずれてガタつく。描き終えたら site.js が body に is-rendered を付ける。
+   スクリプトが読み込めなかったときも 1.5 秒後には必ず見せる。 */
+body:not(.is-rendered) { visibility: hidden; animation: eci-show-anyway 0s 1.5s forwards; }
+@keyframes eci-show-anyway { to { visibility: visible; } }

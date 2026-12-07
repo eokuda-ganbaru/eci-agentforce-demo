@@ -170,7 +170,12 @@
         ECIAgent.log("agentforce.init.error", String(err));
       }
     };
-    loadScript(af.siteURL.replace(/\/$/, "") + "/assets/js/bootstrap.min.js", window.initEmbeddedMessaging);
+    // ページ本体の読み込みが終わってから Salesforce のチャットを読み込む。
+    // 先に読み込むと、チャット（約1.5MB）が終わるまでブラウザが「読み込み中」のままになり、サイトが重く感じられる。
+    // 読み込み中にボタンが押されても、準備ができしだい開く（handlers.open を参照）。
+    var startChat = function () { loadScript(af.siteURL.replace(/\/$/, "") + "/assets/js/bootstrap.min.js", window.initEmbeddedMessaging); };
+    if (document.readyState === "complete") startChat();
+    else window.addEventListener("load", startChat, { once: true });
   }
 
   /** かわいい起動ボタン（そよ風くも）。押すと ECIAgent.open("launcher") */
