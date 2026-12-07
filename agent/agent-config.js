@@ -37,6 +37,11 @@ window.ECI_AGENT_CONFIG = {
 
     // 起動ボタン（「AIに相談」）から開くか。false ならSalesforce標準のボタンのみ
     launchFromSiteButtons: true,
+
+    // 会話中にページを移ったとき、チャット窓を開いたままにするか。
+    // false（既定）：ページを移ると閉じた状態で読み込み、ボタンを押したときだけ開く
+    // true：Salesforce 標準の動きどおり、開いた状態で読み込む
+    keepWindowOpenAcrossPages: false,
   },
 
   // ---- 任意のスニペット（mode: "custom" のとき） ----

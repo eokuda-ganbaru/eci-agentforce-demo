@@ -122,6 +122,9 @@
       try {
         window.embeddedservice_bootstrap.settings.language = af.language || "ja";
         if (af.customLauncher !== false) window.embeddedservice_bootstrap.settings.hideChatButtonOnLoad = true;
+        // 会話中にページを移ると、Salesforce の既定ではチャット窓が開いた状態で読み込まれる。
+        // 研究中に勝手に開くのを防ぐため、既定では閉じた状態（最小化）で読み込む。
+        window.embeddedservice_bootstrap.settings.shouldMinimizeWindowOnNewTab = af.keepWindowOpenAcrossPages !== true;
         window.embeddedservice_bootstrap.init(af.orgId, af.deploymentName, af.siteURL, { scrt2URL: af.scrt2URL });
         ECIAgent.log("agentforce.init");
       } catch (err) {
