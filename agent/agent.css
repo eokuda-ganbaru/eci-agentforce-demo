@@ -73,3 +73,19 @@
 .eci-debug time { color: #6b8a8f; }
 .eci-debug b { color: #ffd479; font-weight: 600; }
 .eci-debug code { display: block; color: #9fb4b7; word-break: break-all; }
+
+/* ---------- Agentforce 用のかわいい起動ボタン（そよ風くも） ---------- */
+.eci-fab { position: fixed; right: 22px; bottom: 22px; z-index: 2147483000; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }
+.eci-fab__bubble { position: relative; background: #fff; color: var(--c-main-d, #0f4c4f); font-size: 14px; font-weight: 700; padding: 9px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(15, 76, 79, .18); white-space: nowrap; }
+.eci-fab__bubble::after { content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; background: #fff; transform: translateY(-50%) rotate(45deg); border-radius: 2px; }
+.eci-fab__body { width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3fc3b4, var(--c-main, #13807a) 70%); box-shadow: 0 10px 24px rgba(15, 76, 79, .35); display: grid; place-items: center; animation: eci-fab-float 3.2s ease-in-out infinite; transition: transform .2s; }
+.eci-fab:hover .eci-fab__body, .eci-fab:focus-visible .eci-fab__body { transform: scale(1.08) rotate(-4deg); }
+.eci-fab:focus-visible { outline: none; }
+.eci-fab:focus-visible .eci-fab__body { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--c-main, #13807a); }
+.eci-fab svg { width: 56px; height: 56px; overflow: visible; }
+.eci-fab .eye { animation: eci-fab-blink 4.5s infinite; transform-origin: center 27px; transform-box: fill-box; }
+.eci-fab.is-hidden { display: none; }
+@keyframes eci-fab-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5px; } }
+@keyframes eci-fab-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@media (max-width: 600px) { .eci-fab__bubble { display: none; } .eci-fab { right: 14px; bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .eci-fab__body, .eci-fab .eye { animation: none; } }

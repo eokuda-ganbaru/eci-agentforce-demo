@@ -110,9 +110,18 @@
       }
     };
 
+    // Salesforce 標準の起動ボタンは隠し、サイト独自のかわいいボタン（buildFab）から開く
+    if (af.customLauncher !== false) {
+      var fab = buildFab();
+      window.addEventListener("onEmbeddedMessagingWindowMaximized", function () { fab.classList.add("is-hidden"); });
+      window.addEventListener("onEmbeddedMessagingWindowMinimized", function () { fab.classList.remove("is-hidden"); });
+      window.addEventListener("onEmbeddedMessagingConversationClosed", function () { fab.classList.remove("is-hidden"); });
+    }
+
     window.initEmbeddedMessaging = function () {
       try {
         window.embeddedservice_bootstrap.settings.language = af.language || "ja";
+        if (af.customLauncher !== false) window.embeddedservice_bootstrap.settings.hideChatButtonOnLoad = true;
         window.embeddedservice_bootstrap.init(af.orgId, af.deploymentName, af.siteURL, { scrt2URL: af.scrt2URL });
         ECIAgent.log("agentforce.init");
       } catch (err) {
@@ -120,6 +129,29 @@
       }
     };
     loadScript(af.siteURL.replace(/\/$/, "") + "/assets/js/bootstrap.min.js", window.initEmbeddedMessaging);
+  }
+
+  /** かわいい起動ボタン（そよ風くも）。押すと ECIAgent.open("launcher") */
+  function buildFab() {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "eci-fab";
+    b.setAttribute("aria-label", "AIアシスタントに相談する");
+    b.innerHTML =
+      '<span class="eci-fab__bubble">AIに相談してね</span>' +
+      '<span class="eci-fab__body"><svg viewBox="0 0 64 64" aria-hidden="true">' +
+      '<path d="M8 21c3-3 7-3 10 0M4 28c3-2 6-2 8 0" fill="none" stroke="#bff0ea" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M18 46c-6 0-10-4-10-9s4-9 9-9c1-7 7-12 14-12 6 0 11 4 13 9 6 0 11 5 11 11s-5 10-11 10Z" fill="#fff"/>' +
+      '<path d="M18 46c-6 0-10-4-10-9 0-1 0-2 1-3 1 4 5 7 10 7h25c5 0 9-3 10-7 1 1 1 2 1 3 0 6-5 9-11 9Z" fill="#e3f4f2"/>' +
+      '<ellipse class="eye" cx="27" cy="33" rx="2.6" ry="3.4" fill="#173c3e"/>' +
+      '<ellipse class="eye" cx="39" cy="33" rx="2.6" ry="3.4" fill="#173c3e"/>' +
+      '<circle cx="27.9" cy="31.8" r=".9" fill="#fff"/><circle cx="39.9" cy="31.8" r=".9" fill="#fff"/>' +
+      '<circle cx="22" cy="38.5" r="3" fill="#ffb3b8" opacity=".85"/><circle cx="44" cy="38.5" r="3" fill="#ffb3b8" opacity=".85"/>' +
+      '<path d="M30 38.5q3 3 6 0" fill="none" stroke="#173c3e" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg></span>';
+    b.addEventListener("click", function () { ECIAgent.open("launcher"); });
+    document.body.appendChild(b);
+    return b;
   }
 
   function pushHiddenFields() {
