@@ -6,6 +6,9 @@
   <title>ECI株式会社｜業務用空調のサブスクリプション（デモサイト）</title>
   <meta name="description" content="業務用空調・給湯設備を初期費用0円の月額制で。IoT遠隔監視と保守までワンストップ。※Agent研究用の架空企業サイトです。">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="agent/agent.css">
 </head>
@@ -13,97 +16,188 @@
   <div data-slot="header"></div>
 
   <main>
+    <!-- ===== Hero ===== -->
     <section class="hero">
       <div class="wrap">
         <div>
-          <span class="eyebrow">業務用空調・給湯のサブスクリプション</span>
-          <h1>空調を、買うものから<br><em>「契約するもの」</em>へ。</h1>
+          <div class="hero__pill"><b>NEW</b>AIアシスタントが、見ているページについて答えます</div>
+          <h1><span class="nw">空調を、</span><span class="nw">買うものから</span><br><em class="nw">「契約するもの」</em>へ。</h1>
           <p class="hero__lead">初期費用0円・月額制で、最新の業務用エアコンと給湯設備を。IoTの遠隔監視で故障を予兆し、止まらない店舗・オフィスをつくります。</p>
           <div class="hero__cta">
-            <button class="btn btn--accent btn--ai" data-agent-open="hero_estimate">AIで30秒 概算見積り</button>
-            <a class="btn btn--ghost" href="products.html#plans">料金プランを見る</a>
+            <button class="btn btn--accent btn--lg btn--ai" data-agent-open="hero_estimate">AIで30秒 概算見積り</button>
+            <a class="btn btn--glass btn--lg btn--arrow" href="products.html#plans">料金プランを見る</a>
           </div>
           <div class="hero__stats">
-            <div><b>¥0</b><span>初期費用（標準工事）</span></div>
-            <div><b>-35%</b><span>消費電力 最大削減</span></div>
-            <div><b>4h</b><span>最短駆けつけ（プレミアム）</span></div>
+            <div><b class="num">¥0</b><span>初期費用（標準工事）</span></div>
+            <div><b class="num">-35%</b><span>消費電力 最大削減</span></div>
+            <div><b class="num">4h</b><span>最短駆けつけ（プレミアム）</span></div>
           </div>
         </div>
-        <div class="hero__art" aria-hidden="true">
-          <svg viewBox="0 0 440 380" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0d5c63"/><stop offset="1" stop-color="#18a39a"/></linearGradient>
-              <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6f4f2"/></linearGradient>
-            </defs>
-            <circle cx="250" cy="180" r="150" fill="#e0f2f1"/>
-            <rect x="70" y="70" width="300" height="96" rx="22" fill="url(#g2)" stroke="#cfe3e1" stroke-width="2"/>
-            <rect x="96" y="132" width="248" height="10" rx="5" fill="#0d5c63" opacity=".15"/>
-            <circle cx="330" cy="100" r="7" fill="#18a39a"/>
-            <text x="96" y="108" font-family="sans-serif" font-weight="800" font-size="20" fill="#0d5c63">ECI AirCore</text>
-            <g fill="none" stroke="#18a39a" stroke-width="6" stroke-linecap="round">
-              <path d="M120 190c0 30 30 40 30 70s-30 40-30 70" opacity=".9"><animate attributeName="opacity" values=".3;1;.3" dur="3s" repeatCount="indefinite"/></path>
-              <path d="M220 190c0 30 30 40 30 70s-30 40-30 70" opacity=".7"><animate attributeName="opacity" values="1;.3;1" dur="3s" repeatCount="indefinite"/></path>
-              <path d="M320 190c0 30 30 40 30 70s-30 40-30 70" opacity=".5"><animate attributeName="opacity" values=".3;1;.3" dur="3.4s" repeatCount="indefinite"/></path>
-            </g>
-            <g transform="translate(300 250)">
-              <rect width="120" height="76" rx="14" fill="#fff" stroke="#e1e8ea" stroke-width="2"/>
-              <text x="14" y="26" font-family="sans-serif" font-size="11" fill="#5a6e72">今月の電力</text>
-              <text x="14" y="54" font-family="sans-serif" font-size="22" font-weight="800" fill="#0d5c63">-28%</text>
-              <path d="M70 58l10-10 10 6 16-20" stroke="#f2a541" stroke-width="3" fill="none" stroke-linecap="round"/>
-            </g>
-          </svg>
+
+        <div class="console" aria-hidden="true">
+          <div class="ai-chip"><i>✦</i>AIが24時間ご案内中</div>
+          <div class="console__bar"><span class="dots"><i></i><i></i><i></i></span>ECI Sense ダッシュボード<span class="live">LIVE</span></div>
+          <div class="console__kpis">
+            <div class="kpi"><span>稼働中の設備</span><b class="num">42</b><small class="up">/ 42</small></div>
+            <div class="kpi"><span>今月の電力</span><b class="num">-<span data-live="28" data-spread="0.8" data-decimals="1">28.0</span>%</b><small class="up">▼</small></div>
+            <div class="kpi"><span>平均室温</span><b class="num"><span data-live="24.1" data-spread="0.4" data-decimals="1">24.1</span>℃</b></div>
+          </div>
+          <div class="console__chart">
+            <header><span>電力使用量（kWh / 日）</span><b>入替前 → 入替後</b></header>
+            <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+              <defs><linearGradient id="hc-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe0c9" stop-opacity=".35"/><stop offset="1" stop-color="#5fe0c9" stop-opacity="0"/></linearGradient></defs>
+              <g stroke="rgba(255,255,255,.07)"><path d="M0 30H400M0 60H400M0 90H400"/></g>
+              <path class="line line--base" d="M0 40 C40 34 60 50 100 42 S160 30 200 38 S260 48 300 36 S360 30 400 34" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M0 74 C40 70 60 82 100 76 S160 66 200 72 S260 84 300 70 S360 66 400 68 L400 120 L0 120Z" fill="url(#hc-area)"/>
+              <path class="line" d="M0 74 C40 70 60 82 100 76 S160 66 200 72 S260 84 300 70 S360 66 400 68" fill="none" stroke="#5fe0c9" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="console__sites">
+            <div class="site-row"><i class="st"></i>カフェ・ミナト 芝浦店<em>AirCore ×3</em><span class="tag">正常</span></div>
+            <div class="site-row"><i class="st st--warn"></i>ひだまり介護センター<em>HeatFlow</em><span class="tag tag--warn">予兆あり</span></div>
+            <div class="site-row"><i class="st"></i>北関東ロジ 第2倉庫<em>AirCore ×24</em><span class="tag">正常</span></div>
+          </div>
+          <div class="toast">
+            <div class="toast__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg></div>
+            <div><b>故障の予兆を検知しました</b><span>ひだまり介護センター：圧縮機の電流が上昇。12/9 に点検を自動で手配しました。</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- ===== Clients ===== -->
+    <section class="logos">
+      <p>全国 1,280 拠点の店舗・施設が導入（架空の導入先です）</p>
+      <div data-render="clients"></div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="section section--tight section--tint">
       <div class="wrap">
-        <div class="sec-head"><span class="en">PRODUCTS</span><h2>現場に合わせて選べる3つのソリューション</h2><p>空調・給湯・見える化をひとつの契約で。すべてIoT遠隔監視つきです。</p></div>
+        <div class="stats reveal" data-render="stats"></div>
+      </div>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="en">Products</span><h2>現場に合わせて選べる、<br>3つのソリューション</h2><p>空調・給湯・見える化をひとつの契約で。すべてIoT遠隔監視つきです。</p></div>
         <div class="grid grid--3" data-render="products"></div>
       </div>
     </section>
 
+    <!-- ===== AI showcase ===== -->
+    <section class="section section--tint">
+      <div class="wrap ai-show">
+        <div class="reveal">
+          <span class="en">AI Assistant</span>
+          <h2>見ているページを、<br>AIがいっしょに読む。</h2>
+          <p class="ai-show__lead">製品ページで「これ、保証は何年？」と聞くだけ。AIアシスタントは、お客様がいま開いているページの内容と、最新の在庫・契約データを合わせてお答えします。</p>
+          <ul class="ai-points">
+            <li><i>01</i><div><b>「この製品」で通じる</b><span>商品名を打ち直さなくても、開いているページの製品について答えます。</span></div></li>
+            <li><i>02</i><div><b>書いてあることだけで答える</b><span>ページに無いことは推測せず、担当者や正しい窓口へご案内します。</span></div></li>
+            <li><i>03</i><div><b>在庫・契約は最新データで</b><span>在庫や点検日など、正確さが要る情報は社内のデータから調べます。</span></div></li>
+          </ul>
+          <div class="chips">
+            <button type="button" class="chip chip--light" data-agent-open="plan_compare">プランの違いは？</button>
+            <button type="button" class="chip chip--light" data-agent-open="estimate">概算見積りをしたい</button>
+            <button type="button" class="chip chip--light" data-agent-open="breakdown">故障を受け付けたい</button>
+            <button type="button" class="chip chip--light" data-agent-open="inspection">次の点検はいつ？</button>
+          </div>
+        </div>
+
+        <div class="browser reveal" data-delay="1" data-ai-demo aria-hidden="true">
+          <div class="browser__bar"><span class="dots"><i></i><i></i><i></i></span><span class="browser__url">eci-demo / products / aircore.html</span></div>
+          <div class="browser__page">
+            <div class="bp-nav"></div>
+            <div class="bp-main">
+              <span class="lbl">AI が読んでいる範囲</span>
+              <div class="bp-title">ECI AirCore</div>
+              <table class="bp-table">
+                <tr><th>冷房能力</th><td>2.8kW〜14.0kW（8機種）</td></tr>
+                <tr><th>運転音（室内機）</th><td>26〜42dB</td></tr>
+                <tr data-hl><th>標準保証</th><td>5年（本体・設置工事）</td></tr>
+                <tr><th>冷媒</th><td>R32</td></tr>
+              </table>
+            </div>
+            <div class="bp-foot"></div>
+          </div>
+          <div class="chat-pop">
+            <header><i></i>ECI アシスタント</header>
+            <div class="msg msg--user">これ、保証は何年？</div>
+            <div class="msg msg--ai typing"><i></i><i></i><i></i></div>
+            <div class="msg msg--ai">ECI AirCore の標準保証は<b>5年</b>（本体・設置工事）です。契約期間中の故障は、プランに応じて無償で修理します。<small>参照：いま開いているページ「仕様」</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Why ===== -->
     <section class="section section--dark">
       <div class="wrap">
-        <div class="sec-head"><span class="en">WHY ECI</span><h2>「買わない空調」が選ばれる理由</h2><p>設備投資を、固定費の最適化に変える。</p></div>
-        <div class="feature-list">
-          <div class="feature"><h3>初期費用0円</h3><p>数千万円規模の設備投資を月額化。キャッシュを本業に回せます。</p></div>
-          <div class="feature"><h3>故障を予兆する</h3><p>ECI Senseが平均9日前に異常を検知。止まる前に直します。</p></div>
-          <div class="feature"><h3>修理費ゼロ</h3><p>スタンダード以上は部品代・作業費とも無償。予算がブレません。</p></div>
-          <div class="feature"><h3>満了後も選べる</h3><p>無償譲渡・最新機への入替・再契約から選択できます。</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="ai-band">
-          <div>
-            <h2>迷ったら、AIアシスタントに聞いてください</h2>
-            <p>プラン選び・概算見積り・故障受付・点検日の確認まで、24時間お答えします。</p>
-            <div class="ai-band__chips">
-              <button type="button" data-agent-open="plan_compare">プランの違いは？</button>
-              <button type="button" data-agent-open="estimate">概算見積りをしたい</button>
-              <button type="button" data-agent-open="breakdown">故障を受け付けたい</button>
-              <button type="button" data-agent-open="inspection">次の点検はいつ？</button>
+        <div class="sec-head reveal"><span class="en" style="color:var(--c-mint)">Why ECI</span><h2>「買わない空調」が選ばれる理由</h2><p>設備投資を、固定費の最適化に変える。</p></div>
+        <div class="bento">
+          <div class="tile b-wide reveal">
+            <div class="tile__big num">-35<small>%</small></div>
+            <h3>入替えた日から、電気代が下がる</h3>
+            <p>高効率インバーターと運転の最適化で、従来機に比べて消費電力を最大35%削減。</p>
+            <div class="tile__viz">
+              <div class="bars"><i style="--h:92%"></i><i style="--h:88%"></i><i style="--h:95%"></i><i style="--h:90%"></i><i class="is-new" style="--h:62%"></i><i class="is-new" style="--h:58%"></i><i class="is-new" style="--h:61%"></i><i class="is-new" style="--h:57%"></i></div>
+              <div class="bars-legend"><span><i></i>入替前</span><span><i class="is-new"></i>入替後（AirCore）</span></div>
             </div>
           </div>
-          <button class="btn btn--main btn--ai" data-agent-open="ai_band">AIアシスタントを開く</button>
+          <div class="tile reveal" data-delay="1">
+            <div class="tile__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="tile__big num">¥0</div>
+            <h3>初期費用ゼロ</h3>
+            <p>数千万円規模の設備投資を月額化。キャッシュを本業に回せます。</p>
+          </div>
+          <div class="tile reveal">
+            <div class="tile__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+            <div class="tile__big num">9<small>日前</small></div>
+            <h3>故障を予兆する</h3>
+            <p>ECI Sense が平均9日前に異常を検知。止まる前に直します。</p>
+          </div>
+          <div class="tile reveal" data-delay="1">
+            <div class="tile__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
+            <h3>修理費ゼロ</h3>
+            <p>スタンダード以上は部品代・作業費とも無償。予算がブレません。</p>
+          </div>
+          <div class="tile reveal" data-delay="2">
+            <div class="tile__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10A8 8 0 0 0 6.3 5.3L4 8M4 14a8 8 0 0 0 13.7 4.7L20 16"/></svg></div>
+            <h3>満了後も選べる</h3>
+            <p>無償譲渡・最新機への入替・再契約から選択できます。</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ===== Flow ===== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head reveal"><span class="en">Flow</span><h2>お問い合わせから、最短5営業日で稼働</h2><p>現地調査から設置・監視の開始まで、ECIがまとめて担当します。</p></div>
+        <div class="steps">
+          <div class="step reveal"><h3>ご相談・概算</h3><p>AIアシスタントなら、台数とプランを伺ってその場で月額の目安をお出しします。</p></div>
+          <div class="step reveal" data-delay="1"><h3>現地調査</h3><p>担当エンジニアが訪問し、配管・電源・室外機の置き場所を確かめます（約60分）。</p></div>
+          <div class="step reveal" data-delay="2"><h3>設置工事</h3><p>営業時間外や定休日の工事にも対応。既存機の撤去と冷媒の回収も行います。</p></div>
+          <div class="step reveal" data-delay="3"><h3>監視スタート</h3><p>ECI Sense が24時間見守り、点検と修理の手配まで自動で進みます。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cases ===== -->
     <section class="section section--tint" id="cases">
       <div class="wrap">
-        <div class="sec-head"><span class="en">CASE STUDIES</span><h2>導入事例</h2></div>
+        <div class="sec-head reveal"><span class="en">Case Studies</span><h2>導入事例</h2><p>業種も規模もさまざまな現場で、コストと手間を減らしています（架空の事例です）。</p></div>
         <div class="grid grid--3" data-render="cases"></div>
       </div>
     </section>
 
+    <!-- ===== News & FAQ ===== -->
     <section class="section">
       <div class="wrap">
-        <div class="sec-head"><span class="en">NEWS</span><h2>お知らせ</h2></div>
-        <ul class="news">
+        <div class="sec-head sec-head--left reveal"><span class="en">News</span><h2>お知らせ</h2></div>
+        <ul class="news reveal">
           <li><time>2026.11.20</time><span class="tag">サービス</span><span>AIアシスタントによる24時間故障受付を開始しました（デモ）</span></li>
           <li><time>2026.10.01</time><span class="tag">製品</span><span>ECI HeatFlow 560Lモデルを追加しました</span></li>
           <li><time>2026.08.18</time><span class="tag">拠点</span><span>福岡サービスセンターを開設しました</span></li>
@@ -114,9 +208,23 @@
 
     <section class="section section--tint">
       <div class="wrap">
-        <div class="sec-head"><span class="en">FAQ</span><h2>よくある質問</h2></div>
-        <div class="faq" data-render="faq" data-limit="4"></div>
-        <p style="text-align:center;margin-top:24px"><a class="btn btn--ghost" href="faq.html">すべての質問を見る</a></p>
+        <div class="sec-head reveal"><span class="en">FAQ</span><h2>よくある質問</h2></div>
+        <div class="faq" data-render="faq" data-limit="5"></div>
+        <p style="text-align:center;margin-top:28px"><a class="btn btn--ghost btn--arrow" href="faq.html">すべての質問を見る</a></p>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <h2>まずは、月額の目安から。</h2>
+          <p>台数とご希望のプランを伺えば、AIアシスタントがその場で概算をお出しします。現地調査・お見積りは無料です。</p>
+          <div class="btns">
+            <button class="btn btn--accent btn--lg btn--ai" data-agent-open="cta_estimate">AIで概算見積り</button>
+            <a class="btn btn--glass btn--lg btn--arrow" href="contact.html">資料請求・お問い合わせ</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -124,8 +232,10 @@
   <div data-slot="footer"></div>
 
   <script src="data/knowledge.js"></script>
+  <script src="assets/js/illustrations.js"></script>
   <script src="agent/agent-config.js"></script>
   <script src="agent/agent-loader.js"></script>
   <script src="assets/js/site.js"></script>
+  <script src="assets/js/demo-guide.js"></script>
 </body>
 </html>

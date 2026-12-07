@@ -108,3 +108,14 @@ eci-site/
 ## 5. ほかの Agent を試すとき
 
 `agent-config.js` の `mode: "custom"` を使い、`customSnippet.scriptSrc` / `onload` / `open` を設定します（Dify、自作のClaude Agent、Intercom Fin などを想定）。サイト側のボタンはそのまま使えます。
+
+---
+
+## 6. 製品ページと「AIが読む範囲を見る」（2026-12-07 追加）
+
+- **製品ページ `products/<id>.html` は `data/knowledge.js` から作ります**：`node tools/build-products.js`。手で直さず、`knowledge.js` を直してから作り直してください。
+  - Salesforce の Apex（WebAgentPageReader）が読むため、本文は `<main>` の中に HTML で直接書き、仕様は `<table>`、`data-product-code` と `<meta name="description">` を入れています。`?` を使わない URL にしています。
+  - 「このページについてAIに聞く」の質問例は、本文に混ざらないよう JavaScript で描いています（サーバーが返す HTML に入らないので、Agent は読みません）。
+  - `products/test-long.html`・`test-injection.html` は試験用で、スクリプトの対象外です（手で管理）。
+- **左下の「AIが読む範囲を見る」**（`assets/js/demo-guide.js`）：Agent が読む範囲（`<main>`）と読まない部分（ナビ・フッター・JavaScript で描いた部分）を色分けし、Salesforce に渡す情報（今のページの URL・商品コード）と、Apex と同じ手順で取り出した本文をその場で表示します。`?guide=1` で最初から開きます。
+  - 商談のデモでは、`products/aircore.html`（読める）と `product.html?id=aircore`（JavaScript で描いているのでほとんど読めない）を見比べると、仕組みと限界が一度に伝わります。
