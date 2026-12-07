@@ -89,3 +89,9 @@
 @keyframes eci-fab-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @media (max-width: 600px) { .eci-fab__bubble { display: none; } .eci-fab { right: 14px; bottom: 14px; } }
 @media (prefers-reduced-motion: reduce) { .eci-fab__body, .eci-fab .eye { animation: none; } }
+
+/* チャットの読み込み中に押されたとき（準備ができしだい自動で開く） */
+.eci-fab.is-loading .eci-fab__body { animation: eci-fab-pulse 1s ease-in-out infinite; }
+.eci-agent-loading [data-agent-open], .eci-agent-loading [data-agent-say] { cursor: progress; }
+@keyframes eci-fab-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .eci-fab.is-loading .eci-fab__body { animation: none; opacity: .7; } }

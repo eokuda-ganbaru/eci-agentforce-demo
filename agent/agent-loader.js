@@ -93,28 +93,65 @@
       window.addEventListener(name, function (e) { ECIAgent.log("agentforce." + name, e && e.detail ? e.detail : null); });
     });
 
+    // Salesforce 側の準備状態。ButtonCreated より前に launchChat を呼ぶと
+    // 「API not available before onEmbeddedMessagingButtonCreated」で失敗し、画面上は何も起きない。
+    var emReady = false;      // onEmbeddedMessagingReady 済み（setSessionContext が使える）
+    var buttonReady = false;  // onEmbeddedMessagingButtonCreated 済み（launchChat が使える）
+    var pendingOpen = false;  // 準備中に押されたボタンを覚えておき、準備ができたら開く
+    var slowTimer = null, slowNotice = null;
+
     window.addEventListener("onEmbeddedMessagingReady", function () {
+      emReady = true;
       pushHiddenFields();
       pushPageContext(); // 会話の途中でページを移っても、今いるページを Agent に伝える（v2）
     });
+    window.addEventListener("onEmbeddedMessagingButtonCreated", function () {
+      buttonReady = true;
+      if (pendingOpen) {
+        pendingOpen = false;
+        ECIAgent.log("agentforce.launchChat.resume");
+        launch();
+      }
+    });
+
+    function launch() {
+      clearTimeout(slowTimer);
+      setLoading(false);
+      if (slowNotice) { slowNotice.classList.add("is-hide"); slowNotice = null; }
+      var api = window.embeddedservice_bootstrap && window.embeddedservice_bootstrap.utilAPI;
+      if (!api || typeof api.launchChat !== "function") { ECIAgent.log("agentforce.launchChat.unavailable"); return; }
+      api.launchChat().then(
+        function () { ECIAgent.log("agentforce.launchChat.ok"); },
+        function (err) { ECIAgent.log("agentforce.launchChat.error", String(err)); }
+      );
+    }
 
     ECIAgent.handlers.open = function () {
       pushHiddenFields(); // Entry_Point を最新化してから開く
-      pushPageContext();
-      var api = window.embeddedservice_bootstrap && window.embeddedservice_bootstrap.utilAPI;
-      if (af.launchFromSiteButtons && api && typeof api.launchChat === "function") {
-        api.launchChat().then(
-          function () { ECIAgent.log("agentforce.launchChat.ok"); },
-          function (err) { ECIAgent.log("agentforce.launchChat.error", String(err)); }
-        );
-      } else {
-        ECIAgent.log("agentforce.launchChat.unavailable");
-      }
+      if (emReady) pushPageContext();
+      if (!af.launchFromSiteButtons) { ECIAgent.log("agentforce.launchChat.disabled"); return; }
+      if (buttonReady) { launch(); return; }
+      // まだ読み込み中：押されたことを覚えておき、準備ができしだい開く
+      pendingOpen = true;
+      ECIAgent.log("agentforce.launchChat.queued");
+      setLoading(true);
+      clearTimeout(slowTimer);
+      slowTimer = setTimeout(function () {
+        if (pendingOpen) slowNotice = showNotice("チャットの読み込みに時間がかかっています。準備ができしだい自動で開きます。");
+      }, 8000);
     };
 
     // Salesforce 標準の起動ボタンは隠し、サイト独自のかわいいボタン（buildFab）から開く
+    var fab = null;
+    function setLoading(on) {
+      document.documentElement.classList.toggle("eci-agent-loading", on);
+      if (!fab) return;
+      fab.classList.toggle("is-loading", on);
+      var bubble = fab.querySelector(".eci-fab__bubble");
+      if (bubble) bubble.textContent = on ? "チャットを準備中…" : "AIに相談してね";
+    }
     if (af.customLauncher !== false) {
-      var fab = buildFab();
+      fab = buildFab();
       window.addEventListener("onEmbeddedMessagingWindowMaximized", function () { fab.classList.add("is-hidden"); });
       window.addEventListener("onEmbeddedMessagingWindowMinimized", function () { fab.classList.remove("is-hidden"); });
       window.addEventListener("onEmbeddedMessagingConversationClosed", function () { fab.classList.remove("is-hidden"); });
@@ -226,6 +263,7 @@
     n.textContent = msg;
     document.body.appendChild(n);
     setTimeout(function () { n.classList.add("is-hide"); }, 9000);
+    return n;
   }
 
   // ======================= Debug panel =======================
