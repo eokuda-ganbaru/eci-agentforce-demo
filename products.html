@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>製品・料金プラン｜ECI株式会社（デモサイト）</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="agent/agent.css">
+</head>
+<body data-page="products">
+  <div data-slot="header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">トップ</a> / 製品・プラン</div>
+        <span class="en">PRODUCTS &amp; PLANS</span>
+        <h1>製品・料金プラン</h1>
+        <p>すべてのプランで初期費用0円・IoT遠隔監視（ECI Sense）標準付帯。</p>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="sec-head"><span class="en">LINEUP</span><h2>製品ラインナップ</h2></div>
+        <div class="grid grid--3" data-render="products"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="plans">
+      <div class="wrap">
+        <div class="sec-head"><span class="en">PLANS</span><h2>料金プラン</h2><p>止めてはいけない度合いで選ぶ、3つの保守レベル。</p></div>
+        <div class="plans" data-render="plans"></div>
+        <div class="terms" data-render="terms"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="ai-band">
+          <div>
+            <h2>どのプランが合うか、AIが一緒に考えます</h2>
+            <p>台数・業種・契約年数を伺って、その場で概算の月額をお出しします。</p>
+          </div>
+          <button class="btn btn--main btn--ai" data-agent-open="estimate">AIで概算見積り</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="data/knowledge.js"></script>
+  <script src="agent/agent-config.js"></script>
+  <script src="agent/agent-loader.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>よくある質問｜ECI株式会社（デモサイト）</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="agent/agent.css">
+</head>
+<body data-page="faq">
+  <div data-slot="header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">トップ</a> / よくある質問</div>
+        <span class="en">FAQ</span>
+        <h1>よくある質問</h1>
+        <p>見つからない場合は、AIアシスタントにそのまま質問してください。</p>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="faq-search"><input id="faq-search" type="search" placeholder="キーワードで絞り込み（例：解約、部品、エリア）" aria-label="FAQを検索"></div>
+        <div class="faq" data-render="faq"></div>
+        <div class="faq" id="faq-empty" hidden>
+          <div class="ai-band">
+            <div><h2>該当する質問が見つかりませんでした</h2><p>AIアシスタントなら、言い回しが違っても答えられるかもしれません。</p></div>
+            <button class="btn btn--main btn--ai" data-agent-open="faq_no_hit">AIに聞いてみる</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="data/knowledge.js"></script>
+  <script src="agent/agent-config.js"></script>
+  <script src="agent/agent-loader.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

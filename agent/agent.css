@@ -1,0 +1,75 @@
+/* ===== モックAgent ===== */
+.mock-agent { --ma-c: #0d5c63; --ma-c2: #e0f2f1; font-family: inherit; }
+.mock-agent__launcher {
+  position: fixed; right: 24px; bottom: 24px; z-index: 900;
+  display: flex; align-items: center; gap: 8px; padding: 14px 20px 14px 16px;
+  border: 0; border-radius: 999px; background: var(--ma-c); color: #fff;
+  font: 700 15px/1 inherit; cursor: pointer; box-shadow: 0 10px 30px rgba(13, 92, 99, .35);
+  transition: transform .2s;
+}
+.mock-agent__launcher:hover { transform: translateY(-2px); }
+.mock-agent.is-open .mock-agent__launcher { display: none; }
+.mock-agent__win {
+  position: fixed; right: 24px; bottom: 24px; z-index: 901;
+  width: min(390px, calc(100vw - 32px)); height: min(620px, calc(100vh - 48px));
+  display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(10, 30, 40, .28);
+  animation: ma-pop .22s ease-out;
+}
+.mock-agent__win[hidden] { display: none; }
+@keyframes ma-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+.mock-agent__head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: var(--ma-c); color: #fff; }
+.mock-agent__head small { display: block; opacity: .8; font-size: 11px; }
+.mock-agent__avatar { width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--ma-c); display: grid; place-items: center; font-weight: 800; }
+.mock-agent__close { margin-left: auto; background: none; border: 0; color: #fff; font-size: 24px; cursor: pointer; line-height: 1; }
+.mock-agent__msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f6f8f9; }
+.mock-agent__msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.6; word-break: break-word; }
+.mock-agent__msg.is-bot { align-self: flex-start; background: #fff; border: 1px solid #e3e8eb; border-top-left-radius: 4px; }
+.mock-agent__msg.is-user { align-self: flex-end; background: var(--ma-c); color: #fff; border-top-right-radius: 4px; }
+.mock-agent__msg ul { margin: 6px 0 0; padding-left: 18px; }
+.mock-agent__msg a { color: var(--ma-c); font-weight: 700; }
+.mock-agent__msg.typing { display: flex; gap: 4px; }
+.mock-agent__msg.typing span { width: 7px; height: 7px; border-radius: 50%; background: #9db3b6; animation: ma-dot 1s infinite; }
+.mock-agent__msg.typing span:nth-child(2) { animation-delay: .15s; }
+.mock-agent__msg.typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes ma-dot { 50% { opacity: .3; transform: translateY(-3px); } }
+.mock-agent__table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12px; }
+.mock-agent__table th, .mock-agent__table td { border-bottom: 1px solid #e3e8eb; padding: 5px 4px; text-align: left; vertical-align: top; }
+.mock-agent__table tr.is-focus { background: var(--ma-c2); }
+.mock-agent__card { margin: 8px 0; padding: 10px 12px; border-radius: 10px; background: var(--ma-c2); display: flex; flex-direction: column; gap: 2px; }
+.mock-agent__card b { font-size: 20px; color: var(--ma-c); }
+.mock-agent__card small, .mock-agent__card span { font-size: 12px; color: #355; }
+.mock-agent__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 12px 0; background: #fff; }
+.mock-agent__chips button { border: 1px solid var(--ma-c); background: #fff; color: var(--ma-c); border-radius: 999px; padding: 6px 11px; font-size: 12px; cursor: pointer; }
+.mock-agent__chips button:hover { background: var(--ma-c2); }
+.mock-agent__form { display: flex; gap: 8px; padding: 10px 12px; background: #fff; }
+.mock-agent__form input { flex: 1; border: 1px solid #cfd8dc; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+.mock-agent__form button { border: 0; border-radius: 10px; background: var(--ma-c); color: #fff; padding: 0 16px; font-weight: 700; cursor: pointer; }
+.mock-agent__disclaimer { margin: 0; padding: 0 12px 10px; font-size: 10px; color: #8a9a9e; background: #fff; }
+
+/* ===== 未設定通知 ===== */
+.eci-agent-notice {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 950;
+  max-width: 92vw; padding: 12px 18px; border-radius: 10px; background: #2b2b2b; color: #fff; font-size: 13px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25); transition: opacity .4s;
+}
+.eci-agent-notice.is-hide { opacity: 0; pointer-events: none; }
+
+/* ===== 研究用デバッグパネル（?debug=1） ===== */
+.eci-debug {
+  position: fixed; left: 16px; bottom: 16px; z-index: 960; width: 360px; max-height: 60vh;
+  display: flex; flex-direction: column; background: #10181b; color: #d6e4e6; border-radius: 12px;
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; box-shadow: 0 12px 40px rgba(0, 0, 0, .4);
+}
+.eci-debug__head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #253237; }
+.eci-debug__head button, .eci-debug__sec button { background: #253237; color: #d6e4e6; border: 0; border-radius: 4px; cursor: pointer; padding: 1px 6px; font: inherit; }
+.eci-debug__body { overflow: auto; padding: 8px 12px 12px; }
+.eci-debug.is-collapsed .eci-debug__body { display: none; }
+.eci-debug select { background: #253237; color: #fff; border: 0; border-radius: 4px; font: inherit; }
+.eci-debug__sec { margin-top: 10px; color: #7fd1c7; font-weight: 700; }
+.eci-debug pre { margin: 4px 0; white-space: pre-wrap; color: #b8c7c9; }
+.eci-debug ol { margin: 4px 0; padding-left: 0; list-style: none; }
+.eci-debug li { padding: 3px 0; border-bottom: 1px dashed #253237; }
+.eci-debug time { color: #6b8a8f; }
+.eci-debug b { color: #ffd479; font-weight: 600; }
+.eci-debug code { display: block; color: #9fb4b7; word-break: break-all; }

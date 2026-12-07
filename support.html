@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>保守・故障受付｜ECI株式会社（デモサイト）</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="agent/agent.css">
+</head>
+<body data-page="support">
+  <div data-slot="header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">トップ</a> / 保守・故障受付</div>
+        <span class="en">SUPPORT</span>
+        <h1>保守メンテナンス・故障受付</h1>
+        <p>IoT監視・定期点検・駆けつけ修理まで、契約期間中ずっとECIが面倒を見ます。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="en">FLOW</span><h2>故障時の対応フロー</h2></div>
+        <div class="steps">
+          <div class="step"><h3>受付</h3><p>AIアシスタント・フォーム・お電話で24時間受付。契約番号をご用意ください。</p></div>
+          <div class="step"><h3>遠隔診断</h3><p>ECI Senseのデータから原因を一次切り分け。リモートで復旧する場合もあります。</p></div>
+          <div class="step"><h3>駆けつけ</h3><p>プランに応じて翌営業日〜最短4時間でエンジニアが訪問します。</p></div>
+          <div class="step"><h3>完了報告</h3><p>作業内容と写真をメールで報告。マイページでも確認できます。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="breakdown">
+      <div class="wrap form-layout">
+        <form class="form" data-demo-form="breakdown">
+          <h2>故障受付フォーム</h2>
+          <p style="font-size:14px;color:var(--c-sub)">AIアシスタントでも受付できます。<button type="button" class="btn btn--ghost btn--sm btn--ai" data-agent-open="breakdown_form">AIで受付する</button></p>
+          <div class="field-row">
+            <div class="field"><label for="contractNo">契約番号<span class="req">必須</span></label><input id="contractNo" name="contractNo" placeholder="ECI-C-000123" required pattern="ECI-C-\d{6}"></div>
+            <div class="field"><label for="symptom">症状<span class="req">必須</span></label>
+              <select id="symptom" name="symptom" required><option value="">選択してください</option><option>冷えない・温まらない</option><option>異音がする</option><option>水漏れ</option><option>エラー表示</option><option>その他</option></select></div>
+          </div>
+          <div class="field"><label for="location">設置場所（フロア・部屋など）</label><input id="location" name="location" placeholder="例：1F 客席側"></div>
+          <div class="field"><label for="detail">詳細</label><textarea id="detail" name="detail" rows="4" placeholder="エラーコード、発生時刻などわかる範囲で"></textarea></div>
+          <div class="field-row">
+            <div class="field"><label for="name">ご担当者名<span class="req">必須</span></label><input id="name" name="name" required></div>
+            <div class="field"><label for="tel">折り返し電話番号<span class="req">必須</span></label><input id="tel" name="tel" type="tel" required></div>
+          </div>
+          <button class="btn btn--main" type="submit">故障を受け付ける</button>
+          <div class="form-done" style="margin-top:16px">受付が完了しました（デモのため実際には送信されていません）。担当エンジニアから折り返しご連絡します。</div>
+        </form>
+        <aside>
+          <div class="side-box is-alert"><h3>お急ぎの場合（24時間）</h3><div class="tel">0120-000-999</div><p style="font-size:12px;margin:0">※架空の番号です</p></div>
+          <div class="side-box"><h3>契約番号の確認方法</h3><p style="font-size:14px;margin:0">室内機の右側面に貼付の「ECI保守シール」、または契約書の右上に記載されています（ECI-C-から始まる番号）。</p></div>
+          <div class="side-box"><h3>点検日の確認・変更</h3><p style="font-size:14px">点検予定日の3営業日前まで変更できます。</p><button class="btn btn--ghost btn--sm btn--ai" data-agent-open="inspection">AIで点検日を確認</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="en">SERVICE LEVEL</span><h2>プラン別の保守内容</h2></div>
+        <div class="plans" data-render="plans"></div>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="data/knowledge.js"></script>
+  <script src="agent/agent-config.js"></script>
+  <script src="agent/agent-loader.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

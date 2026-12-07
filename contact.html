@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>資料請求・お見積り｜ECI株式会社（デモサイト）</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="agent/agent.css">
+</head>
+<body data-page="contact">
+  <div data-slot="header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">トップ</a> / 資料請求・お見積り</div>
+        <span class="en">CONTACT</span>
+        <h1>資料請求・お見積り</h1>
+        <p>2営業日以内に担当者からご連絡します。</p>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="wrap form-layout">
+        <form class="form" data-demo-form="lead">
+          <h2>お問い合わせ内容</h2>
+          <div class="field"><label for="type">ご用件<span class="req">必須</span></label>
+            <select id="type" name="type" required><option value="">選択してください</option><option value="doc">資料請求</option><option value="estimate">お見積り（現地調査）</option><option value="other">その他のご相談</option></select></div>
+          <div class="field-row">
+            <div class="field"><label for="product">検討中の製品</label>
+              <select id="product" name="product"><option value="">未定</option><option value="aircore">ECI AirCore（業務用エアコン）</option><option value="heatflow">ECI HeatFlow（給湯）</option><option value="sense">ECI Sense（後付け監視）</option></select></div>
+            <div class="field"><label for="plan">希望プラン</label>
+              <select id="plan" name="plan"><option value="">未定</option><option value="lite">ライト</option><option value="standard">スタンダード</option><option value="premium">プレミアム</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="units">台数（目安）</label><input id="units" name="units" type="number" min="1" placeholder="3"></div>
+            <div class="field"><label for="industry">業種</label>
+              <select id="industry" name="industry"><option value="">選択してください</option><option>飲食・カフェ</option><option>小売</option><option>オフィス</option><option>医療・クリニック</option><option>介護・福祉</option><option>ホテル・宿泊</option><option>物流・倉庫</option><option>その他</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="company">会社名<span class="req">必須</span></label><input id="company" name="company" required></div>
+            <div class="field"><label for="name">お名前<span class="req">必須</span></label><input id="name" name="name" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="email">メールアドレス<span class="req">必須</span></label><input id="email" name="email" type="email" required></div>
+            <div class="field"><label for="tel">電話番号</label><input id="tel" name="tel" type="tel"></div>
+          </div>
+          <div class="field"><label for="message">ご質問・ご要望</label><textarea id="message" name="message" rows="4"></textarea></div>
+          <button class="btn btn--main" type="submit">送信する</button>
+          <div class="form-done" style="margin-top:16px">送信が完了しました（デモのため実際には送信されていません）。</div>
+        </form>
+        <aside>
+          <div class="side-box"><h3>先に概算を知りたい方へ</h3><p style="font-size:14px">台数とプランを伺えば、AIがその場で月額の目安をお出しします。</p><button class="btn btn--main btn--sm btn--ai" data-agent-open="estimate_contact">AIで概算見積り</button></div>
+          <div class="side-box"><h3>お電話でのお問い合わせ</h3><div class="tel">0120-000-000</div><p style="font-size:12px;margin:0">平日 9:00-18:00 ※架空の番号です</p></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div data-slot="footer"></div>
+
+  <script src="data/knowledge.js"></script>
+  <script src="agent/agent-config.js"></script>
+  <script src="agent/agent-loader.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

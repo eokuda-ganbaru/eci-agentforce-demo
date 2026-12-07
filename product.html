@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>製品詳細｜ECI株式会社（デモサイト）</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="agent/agent.css">
+  <style>
+    .product-detail{max-width:760px}
+    .product-code{margin:4px 0 12px;color:var(--c-sub);font-size:14px}
+    .spec{display:grid;grid-template-columns:7em 1fr;gap:6px 12px;margin:0 0 12px;font-size:14px}
+    .spec dt{color:var(--c-sub)}.spec dd{margin:0}
+  </style>
+</head>
+<body data-page="product">
+  <div data-slot="header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="breadcrumb"><a href="index.html">トップ</a> / <a href="products.html">製品・プラン</a> / <span data-x="product-name">製品詳細</span></div>
+        <span class="en">PRODUCT</span>
+        <h1 data-x="product-name">製品詳細</h1>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap" data-render="product"></div>
+    </section>
+  </main>
+  <div data-slot="footer"></div>
+  <script src="data/knowledge.js"></script>
+  <script src="agent/agent-config.js"></script>
+  <script src="agent/agent-loader.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
