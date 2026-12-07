@@ -105,6 +105,8 @@
     terms: function () {
       var t = K.contractTerms;
       var rows = [["初期費用", t.initialCost], ["契約期間", t.term], ["中途解約", t.earlyCancel], ["契約満了時", t.ownership], ["お支払い", t.payment], ["対応エリア", t.area]];
+      // 2026-12-07 追加分（knowledge.js に値があるときだけ出す）
+      [["料金の発生", t.billingStart], ["現地調査", t.survey], ["移転するとき", t.relocation], ["割引", t.discount]].forEach(function (r) { if (r[1]) rows.push(r); });
       return "<dl>" + rows.map(function (r) { return '<div class="reveal"><dt>' + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl>";
     },
     cases: function () {
@@ -126,6 +128,9 @@
       var c = K.company;
       var rows = [["社名", c.name + "（" + c.nameEn + "）"], ["社名の由来", c.meaning], ["設立", c.founded], ["資本金", c.capital], ["従業員数", c.employees],
         ["本社", c.hq], ["拠点", c.branches.join(" / ")], ["事業内容", c.business], ["代表電話", c.phone], ["故障受付", c.emergencyPhone]];
+      // 2026-12-07 追加分（knowledge.js に値があるときだけ出す）
+      var extra = [[2, "代表者", c.ceo], [6, "売上高", c.revenue], [9, "サービス網", c.serviceNetwork], [11, "ものづくり", c.manufacturing], [12, "許認可", (c.licenses || []).join(" / ")]];
+      extra.forEach(function (e) { if (e[2]) rows.splice(Math.min(e[0], rows.length), 0, [e[1], e[2]]); });
       return rows.map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
     },
     stats: function () {

@@ -53,8 +53,9 @@ window.ECI_AGENT_CONFIG = {
 
   // ---- モックAgent ----
   mock: {
-    agentName: "ECIアシスタント（モック）",
-    greeting: "こんにちは！ECIのAIアシスタントです。プランのご相談・概算見積り・故障受付などをお手伝いします。",
+    // 名前とあいさつは Agentforce 側（組織で有効な v6。原本は ECI設定/agentforce/Web_Site_Agent.agent）とそろえる
+    agentName: "ECI AIアシスタント ソラ（モック）",
+    greeting: "こんにちは、ECIのAIアシスタント「ソラ」です。業務用エアコン・給湯機のプランや料金のご相談、概算見積り、故障や点検のご連絡を承ります。ご用件をお聞かせください。",
     typingDelayMs: 600,
   },
 };

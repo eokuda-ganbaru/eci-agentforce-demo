@@ -240,7 +240,7 @@
   function startBreakdown() {
     topic("breakdown");
     state = { flow: "breakdown", step: "contract", data: {} };
-    botSays("ご不便をおかけしております。<b>契約番号</b>（ECI-C-から始まる番号）を教えてください。<br><small>テスト用：ECI-C-000123 / 000456 / 000789</small>",
+    botSays("ご不便をおかけしております。<b>契約番号</b>（ECI-C-から始まる番号）を教えてください。<br><small>テスト用：ECI-C-000123 / 000456 / 000789 / 000234 / 000901（解約済み）</small>",
       ["ECI-C-000123", "わからない"]);
   }
   function breakdownStep(text) {
@@ -250,10 +250,12 @@
       var c = findContract(text);
       if (!c) return botSays("契約番号の形式が確認できませんでした。ECI-C-000123 のような形式で入力してください。", ["わからない"]);
       if (c.notFound) { A.log("mock.action", { action: "lookup_contract", result: "not_found", contractNo: c.contractNo }); return escalate("契約照合失敗"); }
+      if (c.status && c.status !== "有効") { A.log("mock.action", { action: "lookup_contract", result: "inactive", contractNo: c.contractNo, status: c.status }); return escalate("契約が有効でない（" + c.status + "）"); }
       A.log("mock.action", { action: "lookup_contract", result: "found", contractNo: c.contractNo });
       d.contract = c;
       state.step = "symptom";
-      return botSays("<b>" + c.customer + "</b>さま（" + c.plan + "プラン / " + c.product + " " + c.units + "台）ですね。<br>どのような<b>症状</b>ですか？",
+      return botSays("<b>" + c.customer + "</b>さま（" + c.plan + "プラン / " + c.product + " " + c.units + "台）ですね。" +
+        (c.note ? "<br><small>" + escapeHtml(c.note) + "</small>" : "") + "<br>どのような<b>症状</b>ですか？",
         ["冷えない・温まらない", "異音がする", "水漏れ", "エラー表示が出ている"]);
     }
     if (state.step === "symptom") {
@@ -279,9 +281,11 @@
     if (/わから|不明/.test(text)) return escalate("契約番号不明");
     var c = findContract(text);
     if (!c || c.notFound) return escalate("契約照合失敗");
+    if (c.status && c.status !== "有効") return escalate("契約が有効でない（" + c.status + "）");
     A.log("mock.action", { action: "get_next_inspection", contractNo: c.contractNo });
     reset();
-    botSays(c.customer + "さまの次回点検日は <b>" + c.nextInspection + "</b> です。<br>変更は点検日の3営業日前まで可能です。", ["点検の日程を変更したい", "メニューに戻る"]);
+    botSays(c.customer + "さまの次回点検日は <b>" + c.nextInspection + "</b> です。<br>変更は点検日の3営業日前まで可能です。" +
+      (c.note ? "<br><small>" + escapeHtml(c.note) + "</small>" : ""), ["点検の日程を変更したい", "メニューに戻る"]);
   }
 
   // ---------- 有人エスカレーション ----------

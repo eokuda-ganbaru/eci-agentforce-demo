@@ -31,6 +31,37 @@
         <table class="company-table" data-render="company"></table>
       </div>
     </section>
+
+    <!-- 以下は AI がページ本文として読めるよう静的HTMLで書いている（内容は data/knowledge.js の company.mission / values / history と同じ） -->
+    <section class="section section--tint">
+      <div class="wrap">
+        <div class="sec-head"><span class="en">MISSION / VISION / VALUES</span><h2>止まらない快適を、すべての現場に。</h2>
+          <p>設備を「持つ」から「任せる」へ。2030年までに1万拠点の空調・給湯をデータで守ります。</p></div>
+        <div class="grid grid--3">
+          <div class="card"><h3>止まる前に動く</h3><p>壊れてから直すのではなく、予兆で動く。</p></div>
+          <div class="card"><h3>ムダを出さない</h3><p>電気代・CO2・初期投資のムダを減らす。</p></div>
+          <div class="card"><h3>任せて安心</h3><p>できること・できないことを正直に伝え、約束を守る。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-head"><span class="en">HISTORY</span><h2>沿革</h2></div>
+        <table class="company-table">
+          <tr><th>2012年4月</th><td>東京都港区で創業。業務用空調の保守・修理会社としてスタート</td></tr>
+          <tr><th>2016年4月</th><td>サブスクリプション事業を開始（ライト／スタンダード）</td></tr>
+          <tr><th>2018年10月</th><td>IoT遠隔監視クラウド「ECI Sense」の提供を開始</td></tr>
+          <tr><th>2019年5月</th><td>自社ブランドの業務用エアコン「ECI AirCore」を発売。24時間対応の「プレミアム」を新設</td></tr>
+          <tr><th>2021年4月</th><td>大阪営業所を開設。業務用ヒートポンプ給湯機「ECI HeatFlow」を発売</td></tr>
+          <tr><th>2022年7月</th><td>名古屋営業所を開設。プレミアムの24時間駆けつけを中京エリアに拡大</td></tr>
+          <tr><th>2024年4月</th><td>福岡サービスセンターを開設</td></tr>
+          <tr><th>2025年9月</th><td>Sense の予兆検知モデルを刷新（平均で故障の9日前に検知）。導入1,000拠点を突破</td></tr>
+          <tr><th>2026年10月</th><td>導入1,280拠点・遠隔監視18,400台・契約更新率98.6%</td></tr>
+          <tr><th>2026年12月</th><td>公式サイトに AIアシスタント「ソラ」を導入（Salesforce Agentforce）</td></tr>
+        </table>
+      </div>
+    </section>
   </main>
 
   <div data-slot="footer"></div>
